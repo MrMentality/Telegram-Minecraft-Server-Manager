@@ -10,7 +10,7 @@ Control all configured Linux Minecraft servers from one Telegram bot: start/stop
 
 The **Server Management & Recovery Update** adds backup progress/details, safe mod/plugin enable-disable toggles, a paginated ZIP backup browser, and offline-only world restoration with ZIP validation, a pre-restore safety backup and two-step confirmation. Local and SSH Minecraft servers are supported.
 
-These features were already merged in [PR #14](https://github.com/sqwiziiy/Telegram-Minecraft-Server-Manager/pull/14). No new Python application code is needed for the release. The planned dynamic state-based button overhaul is **not** part of v3.0.0.
+These features were already merged in [PR #14](https://github.com/MrMentality/Telegram-Minecraft-Server-Manager/pull/14). No new Python application code is needed for the release. The planned dynamic state-based button overhaul is **not** part of v3.0.0.
 
 See [release notes](RELEASE_NOTES_v3.0.0.md) and [changelog](CHANGELOG.md). Running Minecraft does not require systemd; the provided systemd unit is optional supervision for the Telegram bot.
 
@@ -73,7 +73,7 @@ The process manager stores PID + process creation time. This lets the bot reconn
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/sqwiziiy/Telegram-Minecraft-Server-Manager.git
+git clone https://github.com/MrMentality/Telegram-Minecraft-Server-Manager.git
 cd Telegram-Minecraft-Server-Manager
 
 python3 -m venv .venv

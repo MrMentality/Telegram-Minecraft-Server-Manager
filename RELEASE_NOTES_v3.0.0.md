@@ -2,7 +2,7 @@
 ## Server Management & Recovery Update
 **Release date:** 13 November 2026
 
-Version 3.0.0 packages the existing code from [PR #14](https://github.com/sqwiziiy/Telegram-Minecraft-Server-Manager/pull/14) into a stable GitHub release. It does **not** introduce new Python application changes beyond the already merged work.
+Version 3.0.0 packages the existing code from [PR #14](https://github.com/MrMentality/Telegram-Minecraft-Server-Manager/pull/14) into a stable GitHub release. It does **not** introduce new Python application changes beyond the already merged work.
 
 ### What's new
 

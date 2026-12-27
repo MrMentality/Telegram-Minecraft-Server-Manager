@@ -10,7 +10,7 @@
 
 **Server Management & Recovery Update:** статусы автобэкапов, включение/отключение модов и плагинов без удаления, постраничный каталог ZIP-бэкапов и восстановление мира на выключенном сервере с проверками архива, защитной копией и двойным подтверждением. Работает с локальными и SSH Minecraft-серверами.
 
-Код уже был слит в `main` через [PR #14](https://github.com/sqwiziiy/Telegram-Minecraft-Server-Manager/pull/14); дополнительных изменений Python для выпуска не требуется. Переработка динамических кнопок состояния сервера **не входит** в v3.0.0.
+Код уже был слит в `main` через [PR #14](https://github.com/MrMentality/Telegram-Minecraft-Server-Manager/pull/14); дополнительных изменений Python для выпуска не требуется. Переработка динамических кнопок состояния сервера **не входит** в v3.0.0.
 
 Подробности в [заметках релиза](RELEASE_NOTES_v3.0.0.md) и [истории изменений](CHANGELOG.md). Minecraft не требует systemd — готовый systemd unit предназначен только для необязательного запуска самого Telegram-бота.
 
@@ -73,7 +73,7 @@ Process manager сохраняет PID и время создания проце
 ### 1. Установка
 
 ```bash
-git clone https://github.com/sqwiziiy/Telegram-Minecraft-Server-Manager.git
+git clone https://github.com/MrMentality/Telegram-Minecraft-Server-Manager.git
 cd Telegram-Minecraft-Server-Manager
 
 python3 -m venv .venv
