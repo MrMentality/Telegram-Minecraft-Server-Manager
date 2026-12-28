@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here.
 
+## [v3.1.0]
+
+**MMSManager Integration Update.** The original Local/SSH manager remains the default. The new optional connected backend uses the MMSManager External API v1 instead of managing processes itself.
+
+### Added
+
+- Explicit `MANAGER_BACKEND=standalone|mmsmanager` selection, with a separate connected-only startup and no Local/SSH fallback.
+- Scoped application credentials and five-minute one-use account pairing; private persistent Telegram link-token storage, unlinking and panel-side revocation.
+- MMSManager node and server picker, compact status card, detailed fresh metrics, state-aware lifecycle management, players and access lists, permitted moderation, console commands and log-session browsing.
+- Familiar inline menus with bold headings, paired action buttons, state-aware confirmations, refresh/back navigation and safe console formatting.
+- Fresh process-generation checks and UUIDv7 command keys; explicit confirmation, durable receipt lookup and no automatic retry after uncertain results.
+- HTTPS verification, literal-loopback-only HTTP, optional private CA support, bounded API responses and group-chat isolation.
+
+### Compatibility
+
+- Existing Local/SSH services, configuration, per-server roles, RCON, backup and restore, addon management, schedules and optional inbound Control API are preserved.
+- MMSManager mode requires a compatible controller exposing External API v1 and an enrolled modern Agent for live console, player and session-log data. Mods/uploads, backups/worlds, configuration editing, schedules and notifications remain in the MMSManager WebUI.
+- The connected backend never starts local Java, SSH/RCON providers or standalone schedulers. It does not import or take over a running standalone game.
+- Restructured EN/RU README; retained the detailed standalone guides under `docs/`. See [release notes](RELEASE_NOTES_v3.1.0.md) for setup and testing.
+
 ## [v3.0.0] - 2026-11-13
 
 **Server Management & Recovery Update.** Includes the already integrated changes from PR #14 (55 commits).
