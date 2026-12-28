@@ -39,7 +39,7 @@ PLAYER_ACTIONS = {
     "whitelist-list": ("📋 Белый список", "players.whitelist"),
 }
 ERRORS = {
-    "APP_UNAUTHORIZED": "🔒 Приложение отключено или его ключ недействителен. Обратитесь к администратору MMSManager.",
+    "APP_UNAUTHORIZED": "🔒 Приложение отключено или его ключ недействителен. Администратор должен восстановить приложение или заменить ключ в конфигурации бота. После этого используйте /start или создайте новый код и отправьте /link КОД.",
     "LINK_UNAUTHORIZED": "🔒 Привязка больше не действительна. Создайте новый код в MMSManager и используйте /link.",
     "EXTERNAL_SCOPE_REQUIRED": "⛔ Нет разрешения на это действие.",
     "REMOTE_SERVER_NOT_FOUND": "⛔ Сервер больше недоступен для этого аккаунта.",
@@ -265,7 +265,18 @@ class ConnectedUI:
             self.store.remove(user)
             self.menus.reset(user)
         rows = []
-        if exc.code != "LINK_UNAUTHORIZED" and action is not None and action.kind in {
+        if exc.code == "APP_UNAUTHORIZED":
+            # The panel may be temporarily disabled. Do not silently discard a
+            # still-valid local link; offer an explicit, private recovery action.
+            self.menus.reset(user)
+            if self.store.get(user) is not None:
+                rows += row("🔓 Отвязать аккаунт", "unlink")
+            await self.render(m, user, "⚠️ MMSManager\n\n" + error_text(exc), rows, new=new)
+            return
+        if exc.code == "LINK_UNAUTHORIZED":
+            await self.render(m, user, "⚠️ MMSManager\n\n" + error_text(exc), rows, new=new)
+            return
+        if action is not None and action.kind in {
             "server", "status", "metrics", "manage", "players", "player_controls", "lists", "console", "logs",
             "log_entries", "input", "confirm_lifecycle", "submit", "receipt",
         }:
@@ -326,21 +337,33 @@ class ConnectedUI:
     async def unlink(self, m: Message):
         if not m.from_user or not _private(m, m.from_user.id):
             return
-        user = str(m.from_user.id)
+        await self.unlink_account(m, str(m.from_user.id), new=True)
+
+    async def unlink_account(self, m: Message, user: str, *, new=False):
         self.inputs.pop(user, None)
-        if self.store.get(user) is None:
-            await m.answer("Аккаунт не привязан.")
-            return
-        try:
-            token = await self.token(user)
-            await self.client.unlink(token)
-        except PanelError as exc:
-            if exc.code != "LINK_UNAUTHORIZED":
-                await self.fail(m, user, exc, new=True)
-                return
-        self.store.remove(user)
         self.menus.reset(user)
-        await m.answer("✅ Привязка удалена.")
+        if self.store.get(user) is None:
+            text = "Аккаунт не привязан."
+        else:
+            text = "✅ Привязка удалена."
+            try:
+                token = await self.token(user)
+                await self.client.unlink(token)
+            except PanelError as exc:
+                if exc.code == "APP_UNAUTHORIZED" and not exc.uncertain:
+                    # Explicit unlink is recoverable even after the app is revoked.
+                    # Never claim the server-side link was revoked in this case.
+                    text = ("✅ Локальная привязка удалена. Отзыв на панели не подтверждён: "
+                            "приложение недоступно. Если прежняя привязка ещё существует, "
+                            "удалите её в MMSManager. После восстановления ключа создайте новый код и используйте /link.")
+                elif exc.code != "LINK_UNAUTHORIZED":
+                    await self.fail(m, user, exc, new=new)
+                    return
+            self.store.remove(user)
+        if new:
+            await m.answer(text)
+        else:
+            await self.render(m, user, text)
 
     async def cancel(self, m: Message):
         if not m.from_user or not _private(m, m.from_user.id):
@@ -362,6 +385,9 @@ class ConnectedUI:
             return
         await q.answer()
         self.inputs.pop(user, None)
+        if act.kind == "unlink":
+            await self.unlink_account(q.message, user)
+            return
         try:
             token = await self.token(user)
             await self.navigate(q.message, user, token, act)

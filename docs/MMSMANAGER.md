@@ -39,6 +39,8 @@ In the MMSManager WebUI sign in as the account to link, open **Settings → Appl
 
 The code is valid for five minutes and one use. It should not be shared. The bot tries to delete the code message and does not echo it. `/start` displays only permitted nodes and their servers. `/unlink` removes the panel binding and local link token; `/cancel` discards pending menus/confirmation/input. A lost token database or consumed-but-lost pairing response requires unlinking in the WebUI and creating a fresh code. The original `OWNER_IDS`, `ADMIN_IDS` and `users.json` do not confer panel privileges. Disconnect/revoke links and rotate the application token from the panel if compromised.
 
+If the application is disabled, deleted, or its key rotated, an administrator must restore it or replace `MMSMANAGER_APP_TOKEN` in the private `.env` and restart the bot. An explicit `/unlink` (or the recovery button) can remove the local link even when the application key is rejected; panel-side revocation is then unconfirmed. Revoke any surviving old link in the panel and create a fresh code. A temporarily disabled application does not silently discard local links.
+
 The private Telegram UI follows the standalone layout: **Nodes → Servers → server card**. The card keeps Status, Management, paired utilities (Console, Players, Logs), Refresh and back/navigation buttons. The Management submenu offers only actions permitted by the current process state. Status shows fresh authorized measurements, and no-controls states or missing measurements are explicit. Unsupported features are not presented as working buttons.
 
 ## Available operations

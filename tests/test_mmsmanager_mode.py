@@ -128,6 +128,8 @@ assert not blocked.intersection(sys.modules), blocked.intersection(sys.modules)
 class FakePanel:
     def __init__(self):
         self.linked = False
+        self.app_enabled = True
+        self.unlink_error = None
         self.online = True
         self.generation = GENERATION
         self.runtime_state = "running"
@@ -154,7 +156,7 @@ class FakePanel:
     async def respond(self, req):
         tail = req.match_info["tail"]
         self.calls.append((req.method, tail))
-        if req.headers.get("Authorization") != "Bearer " + APP_TOKEN:
+        if not self.app_enabled or req.headers.get("Authorization") != "Bearer " + APP_TOKEN:
             return self.error("APP_UNAUTHORIZED", 401)
         if tail == "pair":
             body = await req.json()
@@ -167,6 +169,8 @@ class FakePanel:
         if tail == "me":
             return web.json_response({"userId":"member","externalUserId":"123","appId":"app"})
         if tail == "link" and req.method == "DELETE":
+            if self.unlink_error:
+                return self.error(*self.unlink_error)
             self.linked = False
             return web.json_response({"ok": True})
         if tail == "redirect":
@@ -367,6 +371,64 @@ class RealRouterTests(unittest.IsolatedAsyncioTestCase):
         await self.update(text="/start")
         self.assertIsNone(self.store.get("123"))
         self.assertNotIn("Storm survival", self.recorder.sent[-1][2])
+        self.assertIsNone(self.recorder.sent[-1][3])
+
+    async def test_disabled_app_can_unlink_using_private_recovery_button(self):
+        await self.pair_and_open()
+        self.store.put("456", "other-link")
+        self.panel.app_enabled = False
+        await self.update(text="/start")
+        self.assertEqual(self.store.get("123"), LINK_TOKEN)
+        self.assertEqual(self.recorder.labels(), [["🔓 Отвязать аккаунт"]])
+        unlink = self.recorder.menu("Отвязать аккаунт")
+        calls = len(self.panel.calls)
+        await self.update(click=unlink, user=456)
+        await self.update(click=unlink, chat=-100, kind="group")
+        self.assertEqual(len(self.panel.calls), calls)
+        self.assertEqual(self.store.get("123"), LINK_TOKEN)
+        await self.update(click=unlink)
+        self.assertIsNone(self.store.get("123"))
+        self.assertEqual(self.store.get("456"), "other-link")
+        self.assertTrue(self.panel.linked)
+        self.assertIn("Отзыв на панели не подтверждён", self.recorder.edits[-1][1])
+        self.assertEqual(self.recorder.labels(), [])
+        await self.update(click=unlink)
+        self.assertEqual(len(self.panel.calls), calls + 1)
+        # Simulate the administrator replacing the app/token and revoking the old link.
+        self.panel.app_enabled = True
+        self.panel.linked = False
+        await self.update(text="/link " + PAIR)
+        self.assertEqual(self.store.get("123"), LINK_TOKEN)
+        await self.update(text="/start")
+        self.assertIn("Vivobook", repr(self.recorder.labels()))
+
+    async def test_disabled_app_unlink_command_and_no_broken_nodes_button(self):
+        await self.pair_and_open()
+        self.panel.app_enabled = False
+        await self.update(text="/unlink")
+        self.assertIsNone(self.store.get("123"))
+        self.assertIn("Отзыв на панели не подтверждён", self.recorder.sent[-1][2])
+        await self.update(text="/link " + PAIR)
+        self.assertIn("ключ", self.recorder.sent[-1][2])
+        self.assertIsNone(self.recorder.sent[-1][3])
+        self.assertIsNone(self.store.get("123"))
+
+    async def test_temporarily_disabled_app_keeps_link_until_explicit_unlink(self):
+        await self.pair_and_open()
+        self.panel.app_enabled = False
+        await self.update(text="/start")
+        self.assertEqual(self.store.get("123"), LINK_TOKEN)
+        self.panel.app_enabled = True
+        await self.update(text="/start")
+        self.assertIn("Vivobook", repr(self.recorder.labels()))
+        self.assertEqual(self.store.get("123"), LINK_TOKEN)
+
+    async def test_uncertain_unlink_preserves_link(self):
+        await self.pair_and_open()
+        self.panel.unlink_error = ("APP_UNAUTHORIZED", 503)
+        await self.update(text="/unlink")
+        self.assertEqual(self.store.get("123"), LINK_TOKEN)
+        self.assertIn("Результат операции неизвестен", self.recorder.sent[-1][2])
 
     async def test_console_requires_explicit_confirmation_and_generation(self):
         await self.pair_and_open()
