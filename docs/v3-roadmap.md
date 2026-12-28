@@ -4,7 +4,7 @@
 
 - Код включён в `main` через [PR #14](https://github.com/MrMentality/Telegram-Minecraft-Server-Manager/pull/14), merge `c10dd507`.
 - Пользователь подтвердил завершение необходимых ручных проверок. CI прошёл на ветке изменений и на `main` после merge.
-- Релизная документация: [CHANGELOG.md](../CHANGELOG.md) и [RELEASE_NOTES_v3.0.0.md](../RELEASE_NOTES_v3.0.0.md).
+- Релизная документация: [CHANGELOG.md](../CHANGELOG.md) и [v3.0.0 release notes](releases/v3.0.0.md).
 - Отдельных изменений в исходном Python-коде для публикации v3.0.0 не требуется.
 
 ## Что входит в v3.0.0

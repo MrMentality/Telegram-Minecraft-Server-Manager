@@ -28,4 +28,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "v1.0.0 — Direct process manager & security overhaul" \
-            --notes-file RELEASE_NOTES_v1.0.0.md
+            --notes-file docs/releases/v1.0.0.md

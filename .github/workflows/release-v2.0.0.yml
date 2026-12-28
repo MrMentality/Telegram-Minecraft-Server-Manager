@@ -35,10 +35,10 @@ jobs:
             echo "v2.0.0 already published, nothing to do."
             exit 0
           fi
-          test -f RELEASE_NOTES_v2.0.0.md
+          test -f docs/releases/v2.0.0.md
           gh release create v2.0.0 \
             --repo "$GITHUB_REPOSITORY" \
             --target "$TARGET_SHA" \
             --title "v2.0.0 — Multi-Server & Remote Management Update" \
-            --notes-file RELEASE_NOTES_v2.0.0.md \
+            --notes-file docs/releases/v2.0.0.md \
             --latest

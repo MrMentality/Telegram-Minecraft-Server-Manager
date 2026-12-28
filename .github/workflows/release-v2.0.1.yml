@@ -33,10 +33,10 @@ jobs:
             echo "v2.0.1 already published, nothing to do."
             exit 0
           fi
-          test -f RELEASE_NOTES_v2.0.1.md
+          test -f docs/releases/v2.0.1.md
           gh release create v2.0.1 \
             --repo "$GITHUB_REPOSITORY" \
             --target "$TARGET_SHA" \
             --title "v2.0.1 — Safe Server Unregistration" \
-            --notes-file RELEASE_NOTES_v2.0.1.md \
+            --notes-file docs/releases/v2.0.1.md \
             --latest

@@ -20,7 +20,7 @@ All notable changes to this project are documented here.
 - Existing Local/SSH services, configuration, per-server roles, RCON, backup and restore, addon management, schedules and optional inbound Control API are preserved.
 - MMSManager mode requires a compatible controller exposing External API v1 and an enrolled modern Agent for live console, player and session-log data. Mods/uploads, backups/worlds, configuration editing, schedules and notifications remain in the MMSManager WebUI.
 - The connected backend never starts local Java, SSH/RCON providers or standalone schedulers. It does not import or take over a running standalone game.
-- Restructured EN/RU README; retained the detailed standalone guides under `docs/`. See [release notes](RELEASE_NOTES_v3.1.0.md) for setup and testing.
+- Restructured EN/RU README; retained the detailed standalone guides under `docs/`. See [release notes](docs/releases/v3.1.0.md) for setup and testing.
 
 ## [v3.0.0] - 2026-11-13
 
@@ -102,7 +102,7 @@ All notable changes to this project are documented here.
 - Keep `KillMode=process` for locally managed worlds. Systemd may report an expected leftover Java process; do not switch to `control-group` to hide that warning.
 - For SSH configure non-interactive authentication for the service user, `known_hosts` pinning, and least-privilege access; do not open RCON to the public network.
 - Remote host reboot does not automatically launch Minecraft unless configured separately. If SSH dies during a destructive action, refresh state before retrying.
-- See `RELEASE_NOTES_v2.0.0.md` and both READMEs for detailed upgrade instructions.
+- See `docs/releases/v2.0.0.md` and both READMEs for detailed upgrade instructions.
 
 ## [v1.0.0] - 2026-09-20
 

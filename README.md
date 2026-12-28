@@ -37,7 +37,7 @@ Choose exactly one backend per bot. Minecraft itself does not need a systemd uni
 
 The connected mode uses the familiar Telegram **Nodes → Servers → server card** flow. It adds a real Status page, a state-aware Management submenu, inline Console / Players / Logs controls, one-use confirmations, command receipts and navigation. Only actions available to the linked account are presented. Missing measurements stay unknown; unavailable nodes are never reported as stopped.
 
-No existing standalone configuration needs to change. See [release notes](RELEASE_NOTES_v3.1.0.md) for scope and upgrade guidance.
+No existing standalone configuration needs to change. See [release notes](docs/releases/v3.1.0.md) for scope and upgrade guidance.
 
 ## Quick start
 
@@ -121,7 +121,7 @@ In connected mode, both the app token and per-user link are verified; the panel 
 | Standalone setup, local/SSH and recovery | [EN](docs/STANDALONE.md) · [RU](docs/STANDALONE_RU.md) |
 | MMSManager integration and pairing | [EN](docs/MMSMANAGER.md) · [RU](docs/MMSMANAGER_RU.md) |
 | Standalone inbound HTTP Control API | [API reference](docs/CONTROL_API.md) |
-| Upgrade information | [v3.1.0 notes](RELEASE_NOTES_v3.1.0.md) · [Changelog](CHANGELOG.md) |
+| Upgrade information | [v3.1.0 notes](docs/releases/v3.1.0.md) · [All releases](docs/releases/README.md) · [Changelog](CHANGELOG.md) |
 | Bugs or ideas | [GitHub Issues](https://github.com/MrMentality/Telegram-Minecraft-Server-Manager/issues) |
 
 For a supervised installation, see the [systemd example](deploy/systemd/telegram-minecraft-server-manager.service). Keep tokens, pairing state, RCON passwords and SSH keys out of Git. Do not expose a trusted private bot to unknown users.

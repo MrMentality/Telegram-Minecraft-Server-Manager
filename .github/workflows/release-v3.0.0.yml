@@ -42,11 +42,11 @@ jobs:
             echo "Ignoring older CI run ($TARGET_SHA); current main is $LATEST_SHA"
             exit 0
           fi
-          test -s RELEASE_NOTES_v3.0.0.md
+          test -s docs/releases/v3.0.0.md
           grep -q '^## \[v3.0.0\]' CHANGELOG.md
           gh release create v3.0.0 \
             --repo "$GITHUB_REPOSITORY" \
             --target "$TARGET_SHA" \
             --title "v3.0.0 — Server Management & Recovery Update" \
-            --notes-file RELEASE_NOTES_v3.0.0.md \
+            --notes-file docs/releases/v3.0.0.md \
             --latest

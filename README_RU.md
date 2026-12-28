@@ -37,7 +37,7 @@ Self-hosted Telegram-менеджер для приватных Minecraft-сер
 
 В Telegram появился привычный путь **Узлы → Серверы → карточка сервера**: полноценный «Статус», меню «Управление» с учётом состояния процесса, inline-кнопки консоли, игроков и логов, подтверждения и проверка квитанций. Выводятся только доступные аккаунту действия. Нет измерений — нет выдуманных нулей; недоступный узел не считается остановленным.
 
-Standalone-конфиги изменять не нужно. [Что вошло в релиз](RELEASE_NOTES_v3.1.0.md).
+Standalone-конфиги изменять не нужно. [Что вошло в релиз](docs/releases/v3.1.0.md).
 
 ## Быстрый запуск
 
@@ -121,7 +121,7 @@ flowchart TD
 | Standalone, Local/SSH, права и восстановление | [RU](docs/STANDALONE_RU.md) · [EN](docs/STANDALONE.md) |
 | Подключение к MMSManager и привязка | [RU](docs/MMSMANAGER_RU.md) · [EN](docs/MMSMANAGER.md) |
 | Входящий HTTP Control API standalone | [Документация API](docs/CONTROL_API.md) |
-| Обновления | [v3.1.0](RELEASE_NOTES_v3.1.0.md) · [Changelog](CHANGELOG.md) |
+| Обновления | [v3.1.0](docs/releases/v3.1.0.md) · [Все релизы](docs/releases/README.md) · [Changelog](CHANGELOG.md) |
 | Баги и предложения | [GitHub Issues](https://github.com/MrMentality/Telegram-Minecraft-Server-Manager/issues) |
 
 Для автозапуска бота есть [пример systemd-службы](deploy/systemd/telegram-minecraft-server-manager.service). Не сохраняйте токены, пароли RCON, ключи SSH и БД привязок в Git. Бот рассчитан на доверенные приватные серверы, а не публичный хостинг.
